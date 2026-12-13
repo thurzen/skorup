@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --color-ink: #16202a;
+  --color-muted: #5b6672;
+  --color-line: #e3e6ea;
+  --color-paper: #f7f6f2;
+  --color-brand: #0f4c4a;
+  --color-brand-600: #136160;
+  --color-brand-50: #e8f2f1;
+  --color-accent: #e0a526;
+  --color-accent-50: #fdf4e0;
+  --color-ok: #1f7a4d;
+  --color-warn: #b45309;
+  --color-bad: #b42318;
+  --color-ielts: #b3261e;
+  --color-toefl: #1d4e89;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-paper text-ink antialiased; font-feature-settings: "cv11", "ss01"; }
+
+/* iOS zooms into inputs smaller than 16px; keep form text at 16px on phones. */
+@media (max-width: 767px) { input, textarea, select { font-size: 16px !important; } }
+body { padding-bottom: env(safe-area-inset-bottom); }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Exam passage highlights */
+mark.hl { border-radius: 2px; padding: 0 1px; color: inherit; cursor: pointer; }
+mark.hl-yellow { background: #fde68a; }
+mark.hl-green { background: #bbf7d0; }
+mark.hl-blue { background: #bfdbfe; }
+mark.hl.has-note { box-shadow: inset 0 -2px 0 #b45309; }
+
+.exam-font { font-family: Arial, Helvetica, sans-serif; }
+
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.rec-dot { animation: pulse-dot 1s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

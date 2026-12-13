@@ -16,7 +16,7 @@ const nav = [
 export function Logo() {
   return (
     <div className="flex items-center gap-2">
-      <img src="/favicon.svg" alt="" className="h-7 w-7" />
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-7 w-7" />
       <span className="text-lg font-semibold tracking-tight">SkorUp</span>
     </div>
   )

@@ -4,6 +4,47 @@ import { getState, resetAll, setState, useStore } from '../store/store.js'
 import { clearRecordings } from '../store/idb.js'
 import { playScript } from '../lib/audio.js'
 import { Button, Card, Dialog, SectionTitle } from '../components/ui.jsx'
+import { Info, RefreshCw } from 'lucide-react'
+import { appVersion, applyUpdate, checkForUpdate, fmtBuild } from '../lib/update.js'
+
+function AboutCard() {
+  const [status, setStatus] = useState({ kind: 'idle' })
+
+  const onCheck = async () => {
+    setStatus({ kind: 'checking' })
+    try {
+      const { latest, hasUpdate } = await checkForUpdate()
+      if (!hasUpdate) return setStatus({ kind: 'latest' })
+      setStatus({ kind: 'updating', latest })
+      setTimeout(() => applyUpdate(latest.id), 900)
+    } catch {
+      setStatus({ kind: 'error' })
+    }
+  }
+
+  const busy = status.kind === 'checking' || status.kind === 'updating'
+  return (
+    <Card className="mt-4 space-y-3 p-6">
+      <h2 className="flex items-center gap-2 font-semibold"><Info size={18} className="text-brand" /> Info aplikasi</h2>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+        <dt className="text-muted">Versi</dt><dd className="font-mono">{appVersion.id}</dd>
+        <dt className="text-muted">Dirilis</dt><dd>{fmtBuild(appVersion.builtAt)}</dd>
+      </dl>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button onClick={onCheck} disabled={busy}>
+          <RefreshCw size={16} className={busy ? 'animate-spin' : ''} />
+          {status.kind === 'checking' ? 'Mengecek…' : status.kind === 'updating' ? 'Memperbarui…' : 'Cek update'}
+        </Button>
+        <span className="text-sm" role="status">
+          {status.kind === 'latest' && <span className="text-emerald-700">Sudah versi terbaru.</span>}
+          {status.kind === 'updating' && <>Versi baru ({fmtBuild(status.latest.builtAt)}) ditemukan, aplikasi dimuat ulang…</>}
+          {status.kind === 'error' && <span className="text-red-700">Gagal mengecek. Pastikan internet tersambung, lalu coba lagi.</span>}
+        </span>
+      </div>
+      <p className="text-xs text-muted">Skor, catatan, dan rekaman tetap aman saat aplikasi diperbarui.</p>
+    </Card>
+  )
+}
 
 export default function Settings() {
   const settings = useStore(s => s.settings)
@@ -46,6 +87,8 @@ export default function Settings() {
         <input value={settings.apiBase} onChange={e => set({ apiBase: e.target.value.replace(/\/$/, '') })} placeholder="https://api.contoh.com" className="h-10 w-full rounded-md border border-line px-3 text-sm outline-none focus:border-brand" />
         <div className="flex items-center gap-3"><Button variant="outline" size="sm" onClick={testApi}>Tes koneksi</Button>{health && <span className="text-sm">{health}</span>}</div>
       </Card>
+
+      <AboutCard />
 
       <Card className="mt-4 space-y-3 p-6">
         <h2 className="font-semibold">Data</h2>

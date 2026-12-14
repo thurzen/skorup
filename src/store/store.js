@@ -23,11 +23,20 @@ function load() {
 }
 
 let saveTimer
+function writeNow() {
+  clearTimeout(saveTimer)
+  saveTimer = undefined
+  try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) { console.warn('Storage full', e) }
+}
 function persist() {
   clearTimeout(saveTimer)
-  saveTimer = setTimeout(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) { console.warn('Storage full', e) }
-  }, 150)
+  saveTimer = setTimeout(writeNow, 150)
+}
+// Flush a pending save when the page reloads, closes, or the iOS app goes to the background.
+if (typeof window !== 'undefined') {
+  const flush = () => { if (saveTimer !== undefined) writeNow() }
+  window.addEventListener('pagehide', flush)
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush() })
 }
 
 export const getState = () => state
@@ -42,6 +51,8 @@ export function useStore(selector = (s) => s) {
 }
 export function resetAll() {
   state = initial
+  clearTimeout(saveTimer)
+  saveTimer = undefined
   localStorage.removeItem(KEY)
   listeners.forEach(l => l())
 }

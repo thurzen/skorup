@@ -1,6 +1,10 @@
-# SkorUp — Simulator IELTS & TOEFL iBT
+﻿# SkorUp — Simulator IELTS & TOEFL iBT
 
 Aplikasi web persiapan IELTS (Academic/General) dan TOEFL iBT dengan simulasi antarmuka ujian berbasis komputer, modul taktik, diagnostik, dan evaluasi Writing/Speaking berbasis rubrik.
+
+**Coba langsung (gratis, tanpa install):** https://thurzen.github.io/skorup/
+
+Di iPhone/Android: buka link di browser, lalu pilih *Add to Home Screen*. Untuk mendapatkan versi terbaru, buka **Pengaturan → Info aplikasi → Cek update**.
 
 ## Menjalankan
 
